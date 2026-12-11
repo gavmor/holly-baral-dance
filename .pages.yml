@@ -115,6 +115,86 @@ content:
         label: Weekly Note (Optional)
         type: text
 
+  # 3. Past Session Playlists (grouped chronologically by session date)
+  - name: past_sessions
+    label: Past Session Playlists
+    type: collection
+    path: src/data/sessions
+    format: yaml
+    filename: "{fields.date}-{fields.title}.yaml"
+    create:
+      label: Add session playlist
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date]
+      search: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Session Name (e.g. Fall 2026)
+        type: string
+        required: true
+      - name: date
+        label: Session Start Date (for sorting)
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: dances_1a
+        label: 1A Dances (Absolute Beginner)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Dance Name
+            type: string
+            required: true
+          - name: demo_url
+            label: Demonstration Link (CopperKnob / YouTube)
+            type: string
+      - name: dances_1b
+        label: 1B Dances (High Beginner)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Dance Name
+            type: string
+            required: true
+          - name: demo_url
+            label: Demonstration Link (CopperKnob / YouTube)
+            type: string
+      - name: dances_1c
+        label: 1C Dances (Optional)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Dance Name
+            type: string
+            required: true
+          - name: demo_url
+            label: Demonstration Link (CopperKnob / YouTube)
+            type: string
+      - name: notes
+        label: Session Note (Optional)
+        type: text
+      - name: notes_url
+        label: Session Note Link (Optional)
+        type: string
+
   # 3. Best Dances Taught in the Past (replaces the 2-3 page Word doc)
   - name: best_dances
     label: Best Past Dances

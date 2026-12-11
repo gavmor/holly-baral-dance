@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DanceLink from '../components/DanceLink.astro';
 import {
-  formatClassDate,
-  groupWeeksByQuarter,
+  groupWeeksByDate,
+  sortSessionsDesc,
   sortWeeksDesc,
   withBase,
 } from '../lib/helpers';
@@ -12,16 +12,18 @@ import {
 const siteEntry = (await getCollection('site'))[0];
 const instructorName = siteEntry?.data.instructor_name ?? 'Holly Baral';
 
+const allWeeks = sortWeeksDesc(await getCollection('weeks'));
+const dateGroups = groupWeeksByDate(allWeeks);
+
+const pastSessions = sortSessionsDesc(await getCollection('sessions'));
+
 const bestDancesEntry = (await getCollection('bestDances'))[0];
 const bestDances = bestDancesEntry?.data.dances ?? [];
-
-const allWeeks = sortWeeksDesc(await getCollection('weeks'));
-const quarters = groupWeeksByQuarter(allWeeks);
 ---
 
 <Layout
   title={`Dance Archive — ${instructorName}`}
-  description={`Favorite past dances and weekly class history taught by ${instructorName}.`}
+  description={`Weekly class playlists and past session archives taught by ${instructorName}, grouped by date.`}
   instructorName={instructorName}
   currentPage="archive"
 >
@@ -31,39 +33,20 @@ const quarters = groupWeeksByQuarter(allWeeks);
 
   <section class="card card-featured">
     <div class="section-header">
-      <h1>Best Dances Taught in the Past</h1>
+      <h1>Weekly Class History</h1>
     </div>
     {
-      bestDances.length > 0 ? (
-        <ul class="clean-list">
-          {bestDances.map((dance) => (
-            <li class="list-row">
-              <DanceLink title={dance.title} url={dance.demo_url} />
-              {dance.level && <span class="level-pill">{dance.level}</span>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="empty-state">No favorite dances listed yet.</p>
-      )
-    }
-  </section>
+      dateGroups.length > 0 ? (
+        dateGroups.map((group) => (
+          <div class="date-group">
+            <div class="date-group-header">
+              <h2 class="date-group-heading">{group.label}</h2>
+              <span class="date-meta">{group.quarter} Quarter</span>
+            </div>
 
-  <section class="card">
-    <div class="section-header">
-      <h2>Weekly Class History</h2>
-    </div>
-    {
-      quarters.length > 0 ? (
-        quarters.map((group) => (
-          <div class="quarter-section">
-            <h3 class="quarter-heading">{group.label}</h3>
             {group.weeks.map((week) => (
               <article class="archive-entry">
-                <div class="archive-entry-header">
-                  <h4>{formatClassDate(week.date)}</h4>
-                  <span class="session-badge">{week.session}</span>
-                </div>
+                <span class="session-badge">{week.session}</span>
 
                 {week.new_dance && (
                   <p class="new-dance-row" style="margin-bottom: 0.35rem;">
@@ -77,10 +60,10 @@ const quarters = groupWeeksByQuarter(allWeeks);
 
                 {week.review_dances.length > 0 && (
                   <p class="archive-reviews">
-                    <strong>Reviews:</strong>{' '}
+                    <strong>Playlist:</strong>{' '}
                     {week.review_dances.map((dance, i) => (
                       <>
-                        {i > 0 && ', '}
+                        {i > 0 && ' · '}
                         <DanceLink title={dance.title} url={dance.demo_url} />
                       </>
                     ))}
@@ -97,4 +80,98 @@ const quarters = groupWeeksByQuarter(allWeeks);
       )
     }
   </section>
+
+  {
+    pastSessions.length > 0 && (
+      <section class="card">
+        <div class="section-header">
+          <h2>Current &amp; Previous Session Playlists</h2>
+        </div>
+
+        {pastSessions.map((session) => (
+          <div class="date-group">
+            <div class="date-group-header">
+              <h3 class="date-group-heading">{session.title}</h3>
+            </div>
+
+            {session.dances_1a.length > 0 && (
+              <div class="level-row">
+                <span class="session-badge">1A (Absolute Beginner)</span>
+                <p class="dance-flow">
+                  {session.dances_1a.map((dance, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <DanceLink title={dance.title} url={dance.demo_url} />
+                    </>
+                  ))}
+                </p>
+              </div>
+            )}
+
+            {session.dances_1b.length > 0 && (
+              <div class="level-row">
+                <span class="session-badge">1B (High Beginner)</span>
+                <p class="dance-flow">
+                  {session.dances_1b.map((dance, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <DanceLink title={dance.title} url={dance.demo_url} />
+                    </>
+                  ))}
+                </p>
+              </div>
+            )}
+
+            {session.dances_1c.length > 0 && (
+              <div class="level-row">
+                <span class="session-badge">1C</span>
+                <p class="dance-flow">
+                  {session.dances_1c.map((dance, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <DanceLink title={dance.title} url={dance.demo_url} />
+                    </>
+                  ))}
+                </p>
+              </div>
+            )}
+
+            {session.notes && (
+              <p class="week-note">
+                {session.notes_url ? (
+                  <a
+                    href={session.notes_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {session.notes} ↗
+                  </a>
+                ) : (
+                  session.notes
+                )}
+              </p>
+            )}
+          </div>
+        ))}
+      </section>
+    )
+  }
+
+  {
+    bestDances.length > 0 && (
+      <section class="card">
+        <div class="section-header">
+          <h2>Best Dances Taught in the Past</h2>
+        </div>
+        <ul class="clean-list">
+          {bestDances.map((dance) => (
+            <li class="list-row">
+              <DanceLink title={dance.title} url={dance.demo_url} />
+              {dance.level && <span class="level-pill">{dance.level}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </Layout>

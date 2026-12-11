@@ -58,6 +58,25 @@ const weeks = defineCollection({
   }),
 });
 
+const danceList = z
+  .array(danceSchema)
+  .nullable()
+  .optional()
+  .transform((v) => v ?? []);
+
+const sessions = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/data/sessions' }),
+  schema: z.object({
+    title: z.string().trim().min(1),
+    date: dateString,
+    dances_1a: danceList,
+    dances_1b: danceList,
+    dances_1c: danceList,
+    notes: optionalString,
+    notes_url: optionalString,
+  }),
+});
+
 const bestDances = defineCollection({
   loader: glob({ pattern: 'best-dances.{yaml,yml}', base: './src/data' }),
   schema: z.object({
@@ -90,6 +109,7 @@ const conventions = defineCollection({
 export const collections = {
   site,
   weeks,
+  sessions,
   bestDances,
   conventions,
 };

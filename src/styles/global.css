@@ -423,16 +423,25 @@ p {
   color: var(--muted);
 }
 
-.quarter-section + .quarter-section {
+.date-group + .date-group {
   margin-top: 1.75rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
-.quarter-heading {
+.date-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.date-group-heading {
   font-size: 1.2rem;
   color: var(--accent);
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .archive-entry {
@@ -446,34 +455,42 @@ p {
   margin-top: 0.85rem;
 }
 
-.archive-entry-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.75rem;
-  margin-bottom: 0.6rem;
-}
-
-.archive-entry-header h4 {
-  font-size: 1.05rem;
-  margin-bottom: 0;
-}
-
-.archive-entry-header .session-badge {
-  margin-bottom: 0;
-}
-
 .archive-reviews {
   margin: 0.45rem 0 0;
   color: var(--muted);
   font-size: 0.96rem;
+  line-height: 1.75;
 }
 
 .archive-reviews strong {
   color: var(--ink);
 }
 
+.level-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 3px);
+  padding: 0.9rem 1.15rem;
+}
+
+.level-row + .level-row {
+  margin-top: 0.65rem;
+}
+
+.level-row .session-badge {
+  align-self: flex-start;
+  margin-bottom: 0;
+}
+
+.dance-flow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
 .empty-state {
   color: var(--muted);
   font-style: italic;

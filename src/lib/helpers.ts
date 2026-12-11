@@ -1,10 +1,12 @@
 import type { CollectionEntry } from 'astro:content';
 
 export type WeekData = CollectionEntry<'weeks'>['data'];
+export type SessionData = CollectionEntry<'sessions'>['data'];
 
-export interface QuarterGroup {
-  key: string;
+export interface DateGroup {
+  date: string;
   label: string;
+  quarter: WeekData['quarter'];
   weeks: WeekData[];
 }
 
@@ -69,23 +71,36 @@ export function getLatestDateWeeks(sortedWeeks: WeekData[]): WeekData[] {
 }
 
 /**
- * Group sorted weeks by Quarter + Year (e.g. "Fall 2026") while preserving
- * reverse-chronological order.
+ * Group sorted weekly logs by date (newest date first), nesting same-day
+ * 1A and 1B classes under a single date heading.
  */
-export function groupWeeksByQuarter(sortedWeeks: WeekData[]): QuarterGroup[] {
-  const groups = new Map<string, QuarterGroup>();
+export function groupWeeksByDate(sortedWeeks: WeekData[]): DateGroup[] {
+  const groups = new Map<string, DateGroup>();
 
   for (const week of sortedWeeks) {
-    const year = /^\d{4}/.exec(week.date)?.[0] ?? '';
-    const label = year ? `${week.quarter} ${year}` : week.quarter;
-    const key = `${year}-${week.quarter}`;
-    const existing = groups.get(key);
+    const existing = groups.get(week.date);
     if (existing) {
       existing.weeks.push(week);
     } else {
-      groups.set(key, { key, label, weeks: [week] });
+      groups.set(week.date, {
+        date: week.date,
+        label: formatClassDate(week.date),
+        quarter: week.quarter,
+        weeks: [week],
+      });
     }
   }
 
   return Array.from(groups.values());
+}
+
+/**
+ * Sort historical session playlists newest date first.
+ */
+export function sortSessionsDesc(
+  entries: CollectionEntry<'sessions'>[]
+): SessionData[] {
+  return entries
+    .map((entry) => entry.data)
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
