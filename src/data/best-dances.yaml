@@ -1,13 +1,349 @@
 dances:
-  - title: Ah Si!
-    level: Absolute Beginner
-    demo_url: https://www.copperknob.co.uk/stepsheets/73712/ah-si
-  - title: Stand By Me
-    level: Absolute Beginner
-    demo_url: https://www.copperknob.co.uk/stepsheets/121833/stand-by-me
-  - title: Glass of Wine
-    level: High Beginner
-    demo_url: https://www.copperknob.co.uk/stepsheets/145855/glass-of-wine
-  - title: Cold Heart
-    level: High Beginner
-    demo_url: https://www.copperknob.co.uk/stepsheets/153503/cold-heart
+- title: Stand By Me
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/168263/stand-by-me
+- title: Merengue España
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/84442/merengue-espana
+- title: Crash and Burn
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/MXF7LKF/crash-and-burn
+- title: K Step and Rumba
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/87KNWGC/k-step-and-rumba
+- title: Coco Na Na
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/S32H3GS/coco-na-na
+- title: Unchained Melody
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/YFG8C6X/unchained-melody
+- title: Spooky Scary Skeletons
+  level: Absolute Beginner
+  demo_url: https://www.youtube.com/watch?v=sVjk5nrb_lI
+- title: Rocket to the Sun
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/92079/rocket-to-the-sun
+- title: Play Me Once
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/6HGS5W5/play-me-once
+- title: Twenty Two
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/187529/twenty-two-22
+- title: You’re a Superstar
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/H8R7DHW/youre-a-superstar
+- title: Hoedown
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/197927/hoedown
+- title: Rhumbumbumba
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/8RHKFN8/rhumbumbumba
+- title: Dolly Would
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/185284/dolly-would
+- title: Ziggy
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/YTPDD72/ziggy
+- title: Mamma Maria
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/77629/mamma-maria
+- title: I Got That Feeling
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/97SWKLL/i-got-that-feeling
+- title: Wonderland Waltz
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/6S3JC7R/wonderland-waltz
+- title: Turn This Town
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/7FF8V5F/turn-this-town
+- title: Love is in the Air
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/6Q35HJJ/love-is-in-the-air
+- title: Love Potion 666
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/202815/love-potion-666
+- title: Codigo
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/V5WXF2H/codigo
+- title: Choosin’ Texas
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/LRV9X25/choosin-texas
+- title: I Got a Picture
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/V3WHGSL/i-got-a-picture
+- title: Wings to Fly
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/198005/wings-to-fly
+- title: We Can’t Wait
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/184480/we-cant-wait
+- title: A Bar Song
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/181815/a-bar-song
+- title: Strummingbird
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/203323/strummingbird
+- title: Bloody Mary
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/53MP48B/bloody-mary
+- title: Queen of My Heart
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/6TBMY52/queen-of-my-heart-easy-waltz
+- title: R&R
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/F7V4JC3/rr
+- title: Do Si Dough
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/CT3L6XC/do-si-dough
+- title: Gives Me Shivers
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/QLFNPD9/gives-me-shivers
+- title: Jo ‘N Jo Tango
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/83PYXJD/jo-n-jo-tango
+- title: Movimiento
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/69SPXJB/movimiento
+- title: A Rattlesnake Kiss
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/24BDZKQ/a-rattlesnake-kiss
+- title: Sugar Sugar
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/109280/sugar-sugar
+- title: Glass of Wine
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/162168/glass-of-wine
+- title: Sweet Jamaica
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/191387/sweet-jamaica
+- title: Won’t You Dance With Me
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/147895/wont-you-dance-with-me
+- title: The Last Shanty
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/183715/the-last-shanty
+- title: Feelin’ So Fly
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/73FXK4N/feelin-so-fly
+- title: Come Dance With Me
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/59703/come-dance-with-me
+- title: Pure Movies
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/35026/pure-movies
+- title: Rock Around the Clock
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/36293/rock-around-the-clock
+- title: Going Blonde
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/204344/going-blonde
+- title: Nothings Gonna Change Us
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/205874/nothings-gonna-change-us
+- title: La Fiesta Cubana
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/128188/la-fiesta-cubana
+- title: Champagne Promise
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/117305/champagne-promise
+- title: Siempre
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/206494/siempre
+- title: Bigger Houses
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/199874/bigger-houses-wdm25
+- title: Señorita La-La-La
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/134501/senorita-la-la-la
+- title: These Old Boots
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/133575/these-old-boots
+- title: I’m Good EZ
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/166713/im-good-ez
+- title: Baby Blink Twice
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/196200/baby-blink-twice
+- title: Dream On
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/56891/dream-on
+- title: Monster Mash
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/113934/monster-mash
+- title: Alive in Amsterdam
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/192737/alive-in-amsterdam
+- title: Broke
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/146353/broke
+- title: World For Two
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/134928/world-for-two
+- title: Heart in Two
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/199331/heart-in-two
+- title: Boots Off
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/196086/boots-off
+- title: Take Me Home
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/146399/take-me-home
+- title: Could I Have This Dance Waltz 24
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/190725/could-i-have-this-dance-waltz-24
+- title: Vieni Al Mare
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/200911/vieni-al-mare
+- title: Jazz Box Medley
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/169928/jazz-box-medley
+- title: House of Bamboo
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/195003/house-of-bamboo-this-city-is-ours
+- title: Made in Mexico
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/186199/made-in-mexico
+- title: Always Humble
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/158144/always-humble
+- title: Mileys Flowers
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/168999/mileys-flowers
+- title: Baby I Wanna Know
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/197288/baby-i-wanna-know
+- title: Loved By You
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/194181/loved-by-you
+- title: We Never Knew Love
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/170892/we-never-knew-love
+- title: I Love a Rainy Night
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/50396/i-love-a-rainy-night
+- title: Ohhh My God
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/191509/ohhh-my-god
+- title: Boots on Bars
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/190453/boots-on-bars
+- title: Fallin’ in Love
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/191203/fallin-in-love
+- title: Hey Now
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/174710/hey-now
+- title: American Kids
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/98907/american-kids
+- title: The Bomp
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/104775/the-bomp
+- title: I Can Dance Dance
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/187968/i-can-dance-dance
+- title: Stroll Along Cha Cha
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/40901/stroll-along-cha-cha-lp
+- title: Take Me to Tennessee
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/180753/take-me-to-tennessee
+- title: Star Ring Waltz
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/126862/star-ring-waltz
+- title: Sunroof
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/163892/sunroof
+- title: Ticket to the Blues!
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/104443/ticket-to-the-blues
+- title: Miles On It
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/182749/miles-on-it
+- title: Better Together
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/189721/better-together
+- title: Imelda’s Way
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/87609/imeldas-way
+- title: Strip It Down, Down, Down
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/108629/strip-it-down-down-down
+- title: Storybook Endings
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/40776/storybook-endings
+- title: That Honky Tonk Highway
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/170902/that-honky-tonk-highway
+- title: Love Ain’t
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/139606/love-aint
+- title: Big Hug
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/183404/big-hug
+- title: Had Some Help
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/182860/had-some-help
+- title: I Was On a Boat
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/151808/i-was-on-a-boat
+- title: We’re Good to Go
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/159577/were-good-to-go
+- title: Heaven’s Jukebox
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/164128/heavens-jukebox
+- title: Ain’t Too Proud to Beg
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/150061/aint-too-proud-to-beg
+- title: The Rain is Gone
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/184783/the-rain-is-gone
+- title: You Are the Reason Baby
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/124213/you-are-the-reason-baby
+- title: Ain’t No Mountain
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/181862/aint-no-mountain
+- title: Cold Heart
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/153703/cold-heart
+- title: Whiskey Bridges
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/123919/whiskey-bridges
+- title: Homecoming
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/180889/homecoming
+- title: Rio
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/36143/rio
+- title: Dance Like No Ones Watching Baby
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/181677/dance-like-no-ones-watching-baby
+- title: Every Move You Make
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/181407/every-move-you-make
+- title: Good at Being Bad
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/176086/good-at-being-bad
+- title: Rockin’ the Wagon Wheel
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/92114/rockin-the-wagon-wheel
+- title: Little Red Book
+  level: Absolute Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/76016/little-red-book
+- title: Dance With Everybody
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/164445/dance-with-everybody
+- title: Never Drinking Again
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/168550/never-drinking-again
+- title: Back on Texas Time
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/125274/back-on-texas-time
+- title: Tippin’ It Up
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/179858/tippin-it-up
+- title: Until the Dawn
+  level: High Beginner
+  demo_url: https://www.copperknob.co.uk/stepsheets/105114/until-the-dawn
