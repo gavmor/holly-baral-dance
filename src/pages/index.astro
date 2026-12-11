@@ -1,0 +1,193 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import DanceLink from '../components/DanceLink.astro';
+import {
+  formatClassDate,
+  getLatestDateWeeks,
+  sortWeeksDesc,
+  withBase,
+} from '../lib/helpers';
+
+const siteEntry = (await getCollection('site'))[0];
+const site = siteEntry?.data ?? { instructor_name: 'Holly Baral' };
+
+const allWeeks = sortWeeksDesc(await getCollection('weeks'));
+const latestWeeks = getLatestDateWeeks(allWeeks);
+const latestDate = latestWeeks[0]?.date;
+
+const conventionsEntry = (await getCollection('conventions'))[0];
+const conventions = conventionsEntry?.data.events ?? [];
+---
+
+<Layout
+  title={`${site.instructor_name} — Modern Line Dancing`}
+  description={site.bio}
+  instructorName={site.instructor_name}
+  currentPage="home"
+>
+  <section class="hero">
+    <h1>{site.instructor_name} — Modern Line Dancing</h1>
+    {
+      site.class_photo && (
+        <img
+          class="hero-photo"
+          src={withBase(site.class_photo)}
+          alt={`${site.instructor_name}'s line dancing class`}
+        />
+      )
+    }
+    {site.bio && <p class="hero-bio">{site.bio}</p>}
+  </section>
+
+  {
+    latestWeeks.length > 0 && latestDate && (
+      <section class="card card-featured">
+        <div class="section-header">
+          <h2>This Week's Dances</h2>
+          <span class="date-meta">
+            {formatClassDate(latestDate)} · {latestWeeks[0].quarter} Quarter
+          </span>
+        </div>
+
+        <div class="sessions-stack">
+          {latestWeeks.map((week) => (
+            <article class="session-block">
+              <span class="session-badge">{week.session}</span>
+
+              {week.new_dance && (
+                <p class="new-dance-row">
+                  <span class="new-pill">New Dance</span>
+                  <DanceLink
+                    title={week.new_dance.title}
+                    url={week.new_dance.demo_url}
+                  />
+                </p>
+              )}
+
+              {week.review_dances.length > 0 && (
+                <>
+                  <h3 class="review-heading">Review Dances</h3>
+                  <ul class="dance-list">
+                    {week.review_dances.map((dance) => (
+                      <li>
+                        <DanceLink title={dance.title} url={dance.demo_url} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              {week.notes && <p class="week-note">{week.notes}</p>}
+            </article>
+          ))}
+        </div>
+
+        <p class="archive-cta">
+          <a href={withBase('/archive/')}>
+            View Past Weeks &amp; Best Dances Archive&nbsp;→
+          </a>
+        </p>
+      </section>
+    )
+  }
+
+  <section class="card">
+    <div class="section-header">
+      <h2>
+        {site.location ? `Classes at ${site.location}` : 'Weekly Classes'}
+      </h2>
+    </div>
+
+    {
+      (site.level_1a_note || site.level_1b_note) && (
+        <div class="levels-grid">
+          {site.level_1a_note && (
+            <div class="level-card">
+              <h3>Level 1A — Absolute Beginner</h3>
+              <p>{site.level_1a_note}</p>
+            </div>
+          )}
+          {site.level_1b_note && (
+            <div class="level-card">
+              <h3>Level 1B — High Beginner</h3>
+              <p>{site.level_1b_note}</p>
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    {
+      site.registration_url && (
+        <p>
+          <a
+            class="button-primary"
+            href={site.registration_url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Register via City of Sunnyvale
+            <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      )
+    }
+
+    {
+      site.higher_level_url && (
+        <p class="secondary-note">
+          Looking for higher-level classes in Sunnyvale?{' '}
+          <a
+            href={site.higher_level_url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            See Julia Wetzel's classes ↗
+          </a>
+        </p>
+      )
+    }
+  </section>
+
+  {
+    (site.private_events_blurb || site.contact_email) && (
+      <section class="card">
+        <div class="section-header">
+          <h2>Private &amp; One-Off Events</h2>
+        </div>
+        {site.private_events_blurb && (
+          <p class="body-copy">{site.private_events_blurb}</p>
+        )}
+        {site.contact_email && (
+          <p class="contact-line">
+            Contact:{' '}
+            <a href={`mailto:${site.contact_email}`}>{site.contact_email}</a>
+          </p>
+        )}
+      </section>
+    )
+  }
+
+  {
+    conventions.length > 0 && (
+      <section class="card">
+        <div class="section-header">
+          <h2>Recommended Line Dance Conventions</h2>
+        </div>
+        <ul class="clean-list">
+          {conventions.map((event) => (
+            <li class="list-row">
+              <DanceLink title={event.name} url={event.url} />
+              {(event.location || event.dates) && (
+                <span class="row-meta">
+                  {[event.location, event.dates].filter(Boolean).join(' · ')}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Layout>

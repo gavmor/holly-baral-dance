@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/helpers';
+
+interface Props {
+  title: string;
+  description?: string;
+  instructorName?: string;
+  currentPage: 'home' | 'archive';
+}
+
+const {
+  title,
+  description = 'Modern line dancing classes in Sunnyvale with Holly Baral.',
+  instructorName = 'Holly Baral',
+  currentPage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase('/')}>
+          <span class="brand-name">{instructorName}</span>
+          <span class="brand-sub">Modern Line Dancing</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a
+            href={withBase('/')}
+            aria-current={currentPage === 'home' ? 'page' : undefined}
+          >
+            Home
+          </a>
+          <a
+            href={withBase('/archive/')}
+            aria-current={currentPage === 'archive' ? 'page' : undefined}
+          >
+            Dance Archive
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>{instructorName} · Modern Line Dancing</p>
+        <p>
+          <a href={withBase('/')}>Home</a>
+          <span aria-hidden="true"> · </span>
+          <a href={withBase('/archive/')}>Past Weeks &amp; Favorites</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

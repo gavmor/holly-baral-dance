@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  url?: string;
+}
+
+const { title, url } = Astro.props;
+---
+
+{
+  url ? (
+    <a class="dance-link" href={url} target="_blank" rel="noopener noreferrer">
+      <span>{title}</span>
+      <span class="external-icon" aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <span class="dance-plain">{title}</span>
+  )
+}

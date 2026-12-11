@@ -1,0 +1,175 @@
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  # 1. Homepage, Bio, Links & Class Info (rarely edited)
+  - name: site_info
+    label: Homepage & Class Info
+    type: file
+    path: src/data/site.yaml
+    operations:
+      delete: false
+    fields:
+      - name: instructor_name
+        label: Instructor Name
+        type: string
+        required: true
+        default: Holly Baral
+      - name: class_photo
+        label: Front Page Class Photo
+        type: image
+      - name: bio
+        label: About Me
+        type: text
+        description: Short intro for new visitors (e.g., 14 years dancing, beginner focus).
+      - name: location
+        label: Class Location
+        type: string
+        default: Sunnyvale Community Center
+      - name: registration_url
+        label: Sunnyvale Registration Link
+        type: string
+      - name: level_1a_note
+        label: Level 1A Guidance (Absolute Beginner)
+        type: text
+      - name: level_1b_note
+        label: Level 1B Guidance (High Beginner)
+        type: text
+      - name: higher_level_url
+        label: Higher-Level Classes Link (Julia Wetzel)
+        type: string
+      - name: contact_email
+        label: Contact / Booking Email
+        type: string
+      - name: private_events_blurb
+        label: One-Off Events Info
+        type: text
+        description: Details about booking 1-hour Bay Area line dancing events.
+
+  # 2. Weekly Classes (edited every week; older entries auto-become the Archive)
+  - name: weekly_classes
+    label: Weekly Dances
+    type: collection
+    path: src/data/weeks
+    format: yaml
+    filename: "{fields.date}-{fields.session}.yaml"
+    create:
+      label: Add weekly class
+    view:
+      fields: [date, quarter, session, new_dance.title]
+      primary: date
+      sort: [date]
+      search: [date, quarter, session, new_dance.title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: date
+        label: Class Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: quarter
+        label: Quarter
+        type: select
+        required: true
+        options:
+          values: [Winter, Summer, Fall]
+      - name: session
+        label: Class Level
+        type: select
+        required: true
+        options:
+          values: ["1A (Absolute Beginner)", "1B (High Beginner)"]
+      - name: new_dance
+        label: New Dance Taught This Week
+        type: object
+        fields:
+          - name: title
+            label: Dance Name
+            type: string
+            required: true
+          - name: demo_url
+            label: Demonstration Link (e.g. CopperKnob)
+            type: string
+      - name: review_dances
+        label: Review Dances (4–6)
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Dance Name
+            type: string
+            required: true
+          - name: demo_url
+            label: Demonstration Link (e.g. CopperKnob)
+            type: string
+      - name: notes
+        label: Weekly Note (Optional)
+        type: text
+
+  # 3. Best Dances Taught in the Past (replaces the 2-3 page Word doc)
+  - name: best_dances
+    label: Best Past Dances
+    type: file
+    path: src/data/best-dances.yaml
+    operations:
+      delete: false
+    fields:
+      - name: dances
+        label: Favorite Dances Archive
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} ({level})"
+        fields:
+          - name: title
+            label: Dance Name
+            type: string
+            required: true
+          - name: level
+            label: Level
+            type: select
+            options:
+              values: ["Absolute Beginner", "High Beginner"]
+          - name: demo_url
+            label: Demonstration Link (CopperKnob)
+            type: string
+
+  # 4. Conventions She Recommends
+  - name: conventions
+    label: Line Dance Conventions
+    type: file
+    path: src/data/conventions.yaml
+    operations:
+      delete: false
+    fields:
+      - name: events
+        label: Conventions
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} — {location}"
+        fields:
+          - name: name
+            label: Event Name
+            type: string
+            required: true
+          - name: location
+            label: City / Location
+            type: string
+          - name: dates
+            label: Dates
+            type: string
+          - name: url
+            label: Event Website
+            type: string

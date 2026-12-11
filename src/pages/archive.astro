@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import DanceLink from '../components/DanceLink.astro';
+import {
+  formatClassDate,
+  groupWeeksByQuarter,
+  sortWeeksDesc,
+  withBase,
+} from '../lib/helpers';
+
+const siteEntry = (await getCollection('site'))[0];
+const instructorName = siteEntry?.data.instructor_name ?? 'Holly Baral';
+
+const bestDancesEntry = (await getCollection('bestDances'))[0];
+const bestDances = bestDancesEntry?.data.dances ?? [];
+
+const allWeeks = sortWeeksDesc(await getCollection('weeks'));
+const quarters = groupWeeksByQuarter(allWeeks);
+---
+
+<Layout
+  title={`Dance Archive — ${instructorName}`}
+  description={`Favorite past dances and weekly class history taught by ${instructorName}.`}
+  instructorName={instructorName}
+  currentPage="archive"
+>
+  <p style="margin-bottom: 0;">
+    <a class="back-link" href={withBase('/')}>← Back to Home</a>
+  </p>
+
+  <section class="card card-featured">
+    <div class="section-header">
+      <h1>Best Dances Taught in the Past</h1>
+    </div>
+    {
+      bestDances.length > 0 ? (
+        <ul class="clean-list">
+          {bestDances.map((dance) => (
+            <li class="list-row">
+              <DanceLink title={dance.title} url={dance.demo_url} />
+              {dance.level && <span class="level-pill">{dance.level}</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-state">No favorite dances listed yet.</p>
+      )
+    }
+  </section>
+
+  <section class="card">
+    <div class="section-header">
+      <h2>Weekly Class History</h2>
+    </div>
+    {
+      quarters.length > 0 ? (
+        quarters.map((group) => (
+          <div class="quarter-section">
+            <h3 class="quarter-heading">{group.label}</h3>
+            {group.weeks.map((week) => (
+              <article class="archive-entry">
+                <div class="archive-entry-header">
+                  <h4>{formatClassDate(week.date)}</h4>
+                  <span class="session-badge">{week.session}</span>
+                </div>
+
+                {week.new_dance && (
+                  <p class="new-dance-row" style="margin-bottom: 0.35rem;">
+                    <span class="new-pill">New</span>
+                    <DanceLink
+                      title={week.new_dance.title}
+                      url={week.new_dance.demo_url}
+                    />
+                  </p>
+                )}
+
+                {week.review_dances.length > 0 && (
+                  <p class="archive-reviews">
+                    <strong>Reviews:</strong>{' '}
+                    {week.review_dances.map((dance, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <DanceLink title={dance.title} url={dance.demo_url} />
+                      </>
+                    ))}
+                  </p>
+                )}
+
+                {week.notes && <p class="week-note">{week.notes}</p>}
+              </article>
+            ))}
+          </div>
+        ))
+      ) : (
+        <p class="empty-state">No weekly classes logged yet.</p>
+      )
+    }
+  </section>
+</Layout>
